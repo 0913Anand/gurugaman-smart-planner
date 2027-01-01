@@ -20,6 +20,7 @@ export function MobileBottomNav({ activeTab, onSelectTab, gmcblRouteCount, t }: 
   return (
     <nav
       aria-label="Mobile bottom navigation"
+      style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
       className="glass-bar lg:hidden fixed bottom-3 inset-x-3 z-40 max-w-md mx-auto rounded-[26px] px-2 py-1.5"
     >
       <div className="grid grid-cols-3 gap-1.5 items-center">

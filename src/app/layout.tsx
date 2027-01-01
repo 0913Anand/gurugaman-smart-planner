@@ -25,15 +25,18 @@ export const metadata: Metadata = {
   manifest: `${basePath}/manifest.json`,
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'default',
+    statusBarStyle: 'black-translucent',
     title: 'Gurugaman',
   },
   icons: {
     icon: [
       { url: `${basePath}/icons/icon.svg`, type: 'image/svg+xml' },
       { url: `${basePath}/icons/icon-192.png`, sizes: '192x192', type: 'image/png' },
+      { url: `${basePath}/icons/icon-512.png`, sizes: '512x512', type: 'image/png' },
     ],
-    apple: `${basePath}/icons/icon-192.png`,
+    apple: [
+      { url: `${basePath}/icons/apple-touch-icon.png`, sizes: '180x180', type: 'image/png' },
+    ],
   },
 };
 
@@ -44,6 +47,7 @@ export const viewport: Viewport = {
   ],
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 const themeInitScript = `

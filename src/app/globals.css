@@ -211,6 +211,12 @@
   }
 }
 
+@media (display-mode: standalone) {
+  header.glass-bar {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
 /* #4 Large Text / High-Contrast Sunlight Mode (A+) */
 html.text-large-mode {
   font-size: 112.5%;

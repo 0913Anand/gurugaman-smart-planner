@@ -30,7 +30,11 @@ import { TransitMapTab } from './TransitMapTab';
 import { HelpFaresDrawer } from './HelpFaresDrawer';
 import { ReminderModal } from './ReminderModal';
 import { ServiceWorkerRegistrar } from './ServiceWorkerRegistrar';
-import { PwaInstallBanner } from './PwaInstallBanner';
+import {
+  PwaInstallBanner,
+  IosInstallModal,
+  type BeforeInstallPromptEvent,
+} from './PwaInstallBanner';
 
 interface GurugamanAppProps {
   initialRoutes: TransitRoute[];
@@ -51,6 +55,13 @@ export function GurugamanApp({ initialRoutes, initialStops, initialFares }: Guru
   const [isLargeText, setIsLargeText] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [swStatus, setSwStatus] = useState({ swReady: false, online: true, lastSynced: null as number | null });
+
+  // PWA install state (Android beforeinstallprompt + iOS/iPadOS Safari detection)
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isIos, setIsIos] = useState(false);
+  const [isNonSafariIos, setIsNonSafariIos] = useState(false);
+  const [isStandalone, setIsStandalone] = useState(false);
+  const [iosGuideOpen, setIosGuideOpen] = useState(false);
 
   const [currentIstMin, setCurrentIstMin] = useState<number>(9 * 60);
   const [selectedTimeMin, setSelectedTimeMin] = useState<number | null>(null);
@@ -163,6 +174,39 @@ export function GurugamanApp({ initialRoutes, initialStops, initialFares }: Guru
     }, 15000);
     return () => window.clearInterval(id);
   }, []);
+
+  // Detect iOS / iPadOS Safari, standalone mode, and Android beforeinstallprompt
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const standalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+    setIsStandalone(standalone);
+
+    const ua = window.navigator.userAgent;
+    const iosDevice =
+      (/iPad|iPhone|iPod/.test(ua) && !('MSStream' in window)) ||
+      (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+    setIsIos(iosDevice);
+    setIsNonSafariIos(
+      iosDevice && /CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|Line|WhatsApp/i.test(ua)
+    );
+
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const handleTriggerAndroidInstall = async () => {
+    if (!deferredPrompt) return;
+    await deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') setIsStandalone(true);
+    setDeferredPrompt(null);
+  };
 
   const handleToggleTheme = () => {
     const next = !isDark;
@@ -340,7 +384,14 @@ export function GurugamanApp({ initialRoutes, initialStops, initialFares }: Guru
         t={t}
       />
 
-      <PwaInstallBanner t={t} />
+      <PwaInstallBanner
+        deferredPrompt={deferredPrompt}
+        isIos={isIos}
+        isStandalone={isStandalone}
+        onTriggerAndroidInstall={handleTriggerAndroidInstall}
+        onOpenIosGuide={() => setIosGuideOpen(true)}
+        t={t}
+      />
 
       {/* Active Reminders Pill Banner */}
       {reminders.length > 0 && (
@@ -467,6 +518,18 @@ export function GurugamanApp({ initialRoutes, initialStops, initialFares }: Guru
         isOnline={swStatus.online}
         lastSynced={swStatus.lastSynced}
         routeCount={gmcblRouteCount}
+        canInstallAndroid={!!deferredPrompt}
+        isIos={isIos}
+        isStandalone={isStandalone}
+        onInstallAndroid={handleTriggerAndroidInstall}
+        onOpenIosGuide={() => setIosGuideOpen(true)}
+        t={t}
+      />
+
+      <IosInstallModal
+        open={iosGuideOpen}
+        isNonSafariIos={isNonSafariIos}
+        onClose={() => setIosGuideOpen(false)}
         t={t}
       />
 

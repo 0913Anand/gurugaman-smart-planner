@@ -150,6 +150,23 @@ export interface Translations {
   directionDown: string;
   zoomInLocalHint: string;
   nearestStopsLabel: string;
+  iosInstallBtn: string;
+  iosInstallModalTitle: string;
+  iosInstallModalSubtitle: string;
+  iosOpenInSafariWarning: string;
+  iosCopySafariLink: string;
+  iosLinkCopied: string;
+  iosStep1Title: string;
+  iosStep1Desc: string;
+  iosStep2Title: string;
+  iosStep2Desc: string;
+  iosStep3Title: string;
+  iosStep3Desc: string;
+  iosGotIt: string;
+  installSectionTitle: string;
+  installSectionDesc: string;
+  installedStandaloneLabel: string;
+  iosBannerHint: string;
 }
 
 export const DICT: Record<Language, Translations> = {
@@ -303,6 +320,23 @@ export const DICT: Record<Language, Translations> = {
     directionDown: 'DOWN',
     zoomInLocalHint: 'Zoom in to reveal all local stops',
     nearestStopsLabel: 'Local stops visible',
+    iosInstallBtn: 'Install on iPhone',
+    iosInstallModalTitle: 'Install on iPhone / iPad',
+    iosInstallModalSubtitle: 'Apple Safari requires adding apps via the Share menu — takes 10 seconds:',
+    iosOpenInSafariWarning: 'You are viewing this inside another app/browser. Copy the link and open it in Apple Safari first:',
+    iosCopySafariLink: 'Copy Link for Safari',
+    iosLinkCopied: 'Link copied! Open Safari & paste',
+    iosStep1Title: 'Tap the Share button',
+    iosStep1Desc: 'Tap the square with upward arrow at the bottom center of Safari.',
+    iosStep2Title: 'Tap "Add to Home Screen"',
+    iosStep2Desc: 'Scroll down the menu and tap Add to Home Screen (+).',
+    iosStep3Title: 'Tap "Add" at top right',
+    iosStep3Desc: 'Gurugaman will appear on your Home Screen and work full-screen & offline.',
+    iosGotIt: 'Got it',
+    installSectionTitle: 'Install App (Android & iPhone)',
+    installSectionDesc: 'Add Gurugaman to your home screen for full-screen & offline access inside Metro stations.',
+    installedStandaloneLabel: 'Installed — running in full-screen app mode ✓',
+    iosBannerHint: 'Tap to see 3 easy Safari steps',
   },
   hi: {
     brandTitle: 'गुरुगमन स्मार्ट प्लानर',
@@ -454,5 +488,22 @@ export const DICT: Record<Language, Translations> = {
     directionDown: 'DOWN',
     zoomInLocalHint: 'सभी लोकल स्टॉप देखने के लिए ज़ूम करें',
     nearestStopsLabel: 'लोकल स्टॉप दिख रहे हैं',
+    iosInstallBtn: 'iPhone पर इंस्टॉल करें',
+    iosInstallModalTitle: 'iPhone / iPad पर इंस्टॉल करें',
+    iosInstallModalSubtitle: 'Apple Safari में सीधे इंस्टॉल पॉपअप नहीं आता — नीचे दिए 3 आसान स्टेप्स से 10 सेकंड में होम स्क्रीन पर जोड़ें:',
+    iosOpenInSafariWarning: 'आप अभी Safari में नहीं हैं। पहले यह लिंक कॉपी करें और Apple Safari में खोलें:',
+    iosCopySafariLink: 'Safari के लिए लिंक कॉपी करें',
+    iosLinkCopied: 'लिंक कॉपी हो गया! Safari में पेस्ट करें',
+    iosStep1Title: 'नीचे Share आइकन दबाएँ',
+    iosStep1Desc: 'Safari में सबसे नीचे बीच में ऊपर की ओर तीर वाला Share आइकन दबाएँ।',
+    iosStep2Title: '"Add to Home Screen" चुनें',
+    iosStep2Desc: 'मेनू में थोड़ा नीचे स्क्रॉल करें और Add to Home Screen (+) पर टैप करें।',
+    iosStep3Title: 'ऊपर दाएँ "Add" पर टैप करें',
+    iosStep3Desc: 'गुरुगमन आपकी होम स्क्रीन पर ऐप की तरह जुड़ जाएगा और बिना इंटरनेट भी चलेगा।',
+    iosGotIt: 'समझ गया',
+    installSectionTitle: 'ऐप इंस्टॉल करें (Android व iPhone)',
+    installSectionDesc: 'मेट्रो और अंडरपास में बिना इंटरनेट व फुल-स्क्रीन उपयोग के लिए होम स्क्रीन पर जोड़ें।',
+    installedStandaloneLabel: 'ऐप इंस्टॉल है और फुल-स्क्रीन मोड में चल रहा है ✓',
+    iosBannerHint: 'Safari में 3 आसान स्टेप्स देखें',
   },
 };

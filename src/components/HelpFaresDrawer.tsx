@@ -9,6 +9,8 @@ import {
   ExternalLink,
   CreditCard,
   WifiOff,
+  Download,
+  Smartphone,
 } from 'lucide-react';
 import type { FaresData } from '../../lib/types';
 import type { Language, Translations } from '../../lib/i18n';
@@ -24,6 +26,11 @@ interface HelpFaresDrawerProps {
   isOnline: boolean;
   lastSynced: number | null;
   routeCount: number;
+  canInstallAndroid: boolean;
+  isIos: boolean;
+  isStandalone: boolean;
+  onInstallAndroid: () => void;
+  onOpenIosGuide: () => void;
   t: Translations;
 }
 
@@ -36,6 +43,11 @@ export function HelpFaresDrawer({
   isOnline,
   lastSynced,
   routeCount,
+  canInstallAndroid,
+  isIos,
+  isStandalone,
+  onInstallAndroid,
+  onOpenIosGuide,
   t,
 }: HelpFaresDrawerProps) {
   const [refreshMsg, setRefreshMsg] = useState<string | null>(null);
@@ -178,6 +190,61 @@ export function HelpFaresDrawer({
             <span>Official GMCBL Fare Chart Page</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
+        </section>
+
+        {/* Install App (Android & iPhone) */}
+        <section className="rounded-lg bg-light-surface dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-3">
+          <div className="flex items-start gap-2.5">
+            <div className="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+              <Smartphone className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="font-title text-sm font-bold text-light-on-surface dark:text-dark-on-surface">
+                {t.installSectionTitle}
+              </div>
+              <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
+                {isStandalone ? t.installedStandaloneLabel : t.installSectionDesc}
+              </p>
+            </div>
+          </div>
+
+          {isStandalone ? (
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-light-live dark:text-dark-live">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>{t.installedStandaloneLabel}</span>
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {canInstallAndroid && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onInstallAndroid();
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-primary text-white dark:bg-dark-primary dark:text-dark-on-primary text-xs font-semibold hover:opacity-90 transition-opacity"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{t.installNow}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOpenIosGuide();
+                }}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-opacity hover:opacity-90 ${
+                  isIos && !canInstallAndroid
+                    ? 'bg-light-primary text-white dark:bg-dark-primary dark:text-dark-on-primary'
+                    : 'bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary/20 dark:border-dark-primary/30'
+                }`}
+              >
+                <Smartphone className="w-3.5 h-3.5" />
+                <span>{t.iosInstallBtn}</span>
+              </button>
+            </div>
+          )}
         </section>
 
         {/* Offline PWA Cache Status */}
