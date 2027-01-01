@@ -1,5 +1,5 @@
-const CACHE_NAME = 'gurugaman-pwa-v5';
-const DATA_CACHE = 'gurugaman-data-v5';
+const CACHE_NAME = 'gurugaman-pwa-v6';
+const DATA_CACHE = 'gurugaman-data-v6';
 
 function scopedPath(rel) {
   return new URL(rel, self.registration.scope).pathname;
@@ -9,7 +9,9 @@ function getPrecacheUrls() {
   return [
     scopedPath(''),
     scopedPath('manifest.json'),
-    scopedPath('icons/icon.svg'),
+    scopedPath('favicon.ico'),
+    scopedPath('icons/favicon-32x32.png'),
+    scopedPath('icons/favicon-48x48.png'),
     scopedPath('icons/apple-touch-icon.png'),
     scopedPath('icons/icon-192.png'),
     scopedPath('icons/icon-512.png'),
