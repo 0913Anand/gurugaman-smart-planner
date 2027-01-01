@@ -128,7 +128,7 @@ export function TransitMapTab({
       </div>
 
       {/* Liquid Glass Map Control Bar: Quick Stop Search + Layer Filters + Locate Me */}
-      <div className="glass-surface rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center gap-2.5">
+      <div className="glass-surface relative z-30 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center gap-2.5">
         {/* #3 Quick Stop Search */}
         <div className="relative flex-1 min-w-0">
           <div className="glass-input flex items-center gap-2 rounded-xl px-3 py-2 focus-within:border-light-primary dark:focus-within:border-dark-primary">
@@ -161,7 +161,7 @@ export function TransitMapTab({
           </div>
 
           {showDropdown && searchMatches.length > 0 && (
-            <div className="glass-modal absolute left-0 right-0 mt-1.5 z-30 rounded-xl overflow-hidden divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <div className="glass-modal absolute left-0 right-0 mt-1.5 z-50 rounded-xl overflow-hidden divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
               {searchMatches.map((s) => (
                 <button
                   key={s.stopId}
