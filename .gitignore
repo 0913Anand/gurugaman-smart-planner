@@ -1,0 +1,26 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Next.js
+/.next/
+/out/
+
+# Local env files
+.env*.local
+.env
+
+# Ingestion cache
+scripts/.cache/
+
+# Local design reference dumps
+stitch-design/
+
+# Debug
+npm-debug.log*
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

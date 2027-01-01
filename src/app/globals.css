@@ -1,0 +1,225 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: #0b1320;
+    background-color: #f4f3ee;
+    background-image:
+      radial-gradient(ellipse 65% 48% at 14% 4%, rgba(212, 169, 58, 0.2), transparent 62%),
+      radial-gradient(ellipse 58% 46% at 88% 8%, rgba(15, 118, 110, 0.14), transparent 58%),
+      radial-gradient(ellipse 70% 55% at 50% 96%, rgba(11, 37, 69, 0.1), transparent 62%);
+    background-attachment: fixed;
+    @apply font-body antialiased;
+  }
+
+  .dark body {
+    color: #f4f2ec;
+    background-color: #050811;
+    background-image:
+      radial-gradient(ellipse 62% 45% at 16% 6%, rgba(229, 193, 88, 0.19), transparent 60%),
+      radial-gradient(ellipse 60% 48% at 86% 12%, rgba(45, 212, 191, 0.16), transparent 58%),
+      radial-gradient(ellipse 70% 52% at 50% 98%, rgba(37, 99, 235, 0.22), transparent 64%);
+    background-attachment: fixed;
+  }
+}
+
+/* ---------- Apple Liquid Glass System ---------- */
+
+@layer components {
+  .glass-surface {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.52) 100%
+    );
+    -webkit-backdrop-filter: blur(24px) saturate(185%);
+    backdrop-filter: blur(24px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 10px 32px -10px rgba(11, 37, 69, 0.13),
+      0 2px 6px rgba(11, 37, 69, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.94),
+      inset 0 -1px 0 rgba(11, 37, 69, 0.04);
+  }
+
+  .dark .glass-surface {
+    background: linear-gradient(
+      145deg,
+      rgba(22, 32, 52, 0.62) 0%,
+      rgba(12, 18, 32, 0.48) 100%
+    );
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    backdrop-filter: blur(26px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 14px 38px -10px rgba(0, 0, 0, 0.58),
+      0 2px 8px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(229, 193, 88, 0.07);
+  }
+
+  .glass-bar {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.76) 0%,
+      rgba(250, 249, 246, 0.62) 100%
+    );
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    backdrop-filter: blur(30px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 10px 30px -8px rgba(11, 37, 69, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+
+  .dark .glass-bar {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 34, 56, 0.68) 0%,
+      rgba(10, 15, 26, 0.58) 100%
+    );
+    -webkit-backdrop-filter: blur(32px) saturate(205%);
+    backdrop-filter: blur(32px) saturate(205%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 14px 36px -8px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 0 0 0.5px rgba(229, 193, 88, 0.12);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.52);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(11, 37, 69, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  }
+
+  .dark .glass-input {
+    background: rgba(255, 255, 255, 0.055);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    backdrop-filter: blur(16px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-modal {
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(250, 249, 246, 0.82) 100%
+    );
+    -webkit-backdrop-filter: blur(34px) saturate(195%);
+    backdrop-filter: blur(34px) saturate(195%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 24px 60px -12px rgba(11, 37, 69, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .dark .glass-modal {
+    background: linear-gradient(
+      155deg,
+      rgba(18, 26, 44, 0.86) 0%,
+      rgba(8, 12, 22, 0.82) 100%
+    );
+    -webkit-backdrop-filter: blur(36px) saturate(195%);
+    backdrop-filter: blur(36px) saturate(195%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 28px 64px -10px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+}
+
+.luxury-card-highlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-card-highlight::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(11, 37, 69, 0.85) 0%, rgba(197, 155, 39, 0.95) 50%, rgba(15, 118, 110, 0.88) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dark .luxury-card-highlight::before {
+  background: linear-gradient(90deg, rgba(229, 193, 88, 0.92) 0%, rgba(45, 212, 191, 0.9) 55%, rgba(96, 165, 250, 0.72) 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Crisp Leaflet styling & dark mode tile adaptation */
+.leaflet-container {
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  background: #e9e5dc;
+  z-index: 1;
+}
+
+.dark .leaflet-container {
+  background: #070b14;
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.78) contrast(1.06) invert(0.93) hue-rotate(180deg) saturate(0.55);
+}
+
+:root {
+  --label-halo: rgba(250, 249, 246, 0.92);
+  --bus-line: #0b2545;
+  --bus-node: #0b2545;
+  --metro-line: #0f766e;
+  --yellow-line: #b8860b;
+  --ncr-line: #64748b;
+}
+
+.dark {
+  --label-halo: rgba(16, 23, 38, 0.92);
+  --bus-line: #7cb8f7;
+  --bus-node: #93c5fd;
+  --metro-line: #2dd4bf;
+  --yellow-line: #e5c158;
+  --ncr-line: #94a3b8;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+}
+
+@media (max-width: 639px) {
+  .safe-bottom-pad {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* #4 Large Text / High-Contrast Sunlight Mode (A+) */
+html.text-large-mode {
+  font-size: 112.5%;
+}
+
+html.text-large-mode .border-light-outline-variant {
+  border-color: #9ca3af;
+}
+
+.dark.text-large-mode .dark\:border-dark-outline-variant {
+  border-color: #4b5975;
+}
