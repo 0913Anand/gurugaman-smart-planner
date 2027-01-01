@@ -139,6 +139,17 @@ export interface Translations {
   gpsUnavailableHelp: string;
   pickYourArea: string;
   retryGps: string;
+  mapFilterAll: string;
+  mapFilterBus: string;
+  mapFilterMetro: string;
+  mapFilterNcr: string;
+  findStopOnMap: string;
+  locateMeOnMap: string;
+  directionBoth: string;
+  directionUp: string;
+  directionDown: string;
+  zoomInLocalHint: string;
+  nearestStopsLabel: string;
 }
 
 export const DICT: Record<Language, Translations> = {
@@ -281,6 +292,17 @@ export const DICT: Record<Language, Translations> = {
     gpsUnavailableHelp: 'GPS signal unavailable right now — pick your nearest area below:',
     pickYourArea: 'Quick Pick Your Area',
     retryGps: 'Retry GPS',
+    mapFilterAll: 'All',
+    mapFilterBus: 'Buses',
+    mapFilterMetro: 'Metro',
+    mapFilterNcr: 'NCR',
+    findStopOnMap: 'Find stop on map (e.g. Cyber Hub, Rajiv Chowk)…',
+    locateMeOnMap: 'Locate Me',
+    directionBoth: 'Both',
+    directionUp: 'UP',
+    directionDown: 'DOWN',
+    zoomInLocalHint: 'Zoom in to reveal all local stops',
+    nearestStopsLabel: 'Local stops visible',
   },
   hi: {
     brandTitle: 'गुरुगमन स्मार्ट प्लानर',
@@ -421,5 +443,16 @@ export const DICT: Record<Language, Translations> = {
     gpsUnavailableHelp: 'अभी GPS सिग्नल नहीं मिला — नीचे अपना नज़दीकी क्षेत्र चुनें:',
     pickYourArea: 'अपना नज़दीकी क्षेत्र चुनें',
     retryGps: 'GPS फिर से आज़माएँ',
+    mapFilterAll: 'सभी',
+    mapFilterBus: 'बसें',
+    mapFilterMetro: 'मेट्रो',
+    mapFilterNcr: 'NCR',
+    findStopOnMap: 'मैप पर स्टॉप खोजें (Cyber Hub, राजीव चौक)…',
+    locateMeOnMap: 'मेरी लोकेशन',
+    directionBoth: 'दोनों',
+    directionUp: 'UP',
+    directionDown: 'DOWN',
+    zoomInLocalHint: 'सभी लोकल स्टॉप देखने के लिए ज़ूम करें',
+    nearestStopsLabel: 'लोकल स्टॉप दिख रहे हैं',
   },
 };

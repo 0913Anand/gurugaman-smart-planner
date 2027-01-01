@@ -282,6 +282,23 @@ export function GurugamanApp({ initialRoutes, initialStops, initialFares }: Guru
     );
   };
 
+  const handleLocateUserOnly = (): Promise<boolean> => {
+    return new Promise((resolve) => {
+      if (typeof navigator === 'undefined' || !navigator.geolocation) {
+        resolve(false);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          setUserCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+          resolve(true);
+        },
+        () => resolve(false),
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      );
+    });
+  };
+
   const handleSaveReminder = (rem: BusReminder) => {
     setReminders((prev) => {
       const next = [...prev, rem];
@@ -419,6 +436,7 @@ export function GurugamanApp({ initialRoutes, initialStops, initialFares }: Guru
             }}
             currentIstMin={currentIstMin}
             userCoords={userCoords}
+            onLocateUserOnly={handleLocateUserOnly}
             lang={lang}
             t={t}
           />

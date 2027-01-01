@@ -223,3 +223,141 @@ html.text-large-mode .border-light-outline-variant {
 .dark.text-large-mode .dark\:border-dark-outline-variant {
   border-color: #4b5975;
 }
+
+/* ---------- Animated Route Flow & Custom Map Pins ---------- */
+
+@keyframes routeFlowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animated-route-flow {
+  animation: routeFlowDash 1.1s linear infinite;
+}
+
+@keyframes ggUserPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.gg-pin-wrap {
+  background: transparent !important;
+  border: none !important;
+}
+
+.gg-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  box-shadow: 0 3px 10px rgba(11, 19, 32, 0.28);
+  transition: transform 0.14s ease;
+}
+
+.gg-pin:hover {
+  transform: scale(1.16);
+}
+
+.gg-pin-metro {
+  width: 26px;
+  height: 26px;
+  background: #0f766e;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.dark .gg-pin-metro {
+  background: #0e3b37;
+  border: 2px solid #2dd4bf;
+  color: #2dd4bf;
+}
+
+.gg-pin-metro-yellow {
+  width: 26px;
+  height: 26px;
+  background: #b8860b;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.dark .gg-pin-metro-yellow {
+  background: #2b1f09;
+  border: 2px solid #e5c158;
+  color: #e5c158;
+}
+
+.gg-pin-bus {
+  width: 24px;
+  height: 24px;
+  background: #0b2545;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.dark .gg-pin-bus {
+  background: #102542;
+  border: 2px solid #7cb8f7;
+  color: #7cb8f7;
+}
+
+.gg-pin-trip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(11, 19, 32, 0.35);
+}
+
+.gg-pin-trip-board {
+  background: #0b2545;
+}
+
+.dark .gg-pin-trip-board {
+  background: #e5c158;
+  color: #0b1320;
+}
+
+.gg-pin-trip-switch {
+  background: #b8860b;
+}
+
+.gg-pin-trip-alight {
+  background: #0f766e;
+}
+
+.gg-pin-user {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.55);
+}
+
+.gg-pin-user::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.45);
+  animation: ggUserPulse 1.8s ease-out infinite;
+  z-index: -1;
+}
