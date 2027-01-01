@@ -56,7 +56,7 @@ export function HeaderNav({
 
   return (
     <header className="glass-bar sticky top-0 z-40 w-full border-x-0 border-t-0 rounded-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-1.5 sm:gap-4">
         {/* Left: Back-to-Home (on sub-tabs) + Brand */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink">
           {activeTab !== 'planner' && (
@@ -65,7 +65,7 @@ export function HeaderNav({
               onClick={() => onSelectTab('planner')}
               aria-label={t.backToHome}
               title={t.backToHome}
-              className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary/20 dark:border-dark-primary/30 hover:opacity-90 transition-opacity shrink-0"
+              className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary/20 dark:border-dark-primary/30 hover:opacity-90 transition-opacity shrink-0"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -73,9 +73,9 @@ export function HeaderNav({
           <button
             type="button"
             onClick={() => onSelectTab('planner')}
-            className="flex items-center gap-2.5 text-left min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md"
+            className="flex items-center gap-1.5 sm:gap-2.5 text-left min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-sm ring-1 ring-champagne-gold/45 shrink-0 bg-[#0B2545]">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-sm ring-1 ring-champagne-gold/45 shrink-0 bg-[#0B2545]">
               <img
                 src={`${basePath}/icons/icon-192.png`}
                 alt={t.brandTitle}
@@ -135,8 +135,8 @@ export function HeaderNav({
           </div>
         </nav>
 
-        {/* Right: Utilities */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Right: Utilities (A+ placed first & visible on iPhone, Android & desktop) */}
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           {/* Offline status indicator (desktop) */}
           <span
             className={`hidden xl:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap border ${
@@ -158,21 +158,11 @@ export function HeaderNav({
 
           <button
             type="button"
-            onClick={onToggleLang}
-            aria-label="Switch language between English and Hindi"
-            className="glass-input inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 min-h-[34px] rounded-full text-light-on-surface dark:text-dark-on-surface text-xs font-semibold whitespace-nowrap hover:opacity-85 transition-opacity"
-          >
-            <Languages className="w-3.5 h-3.5 text-light-primary dark:text-dark-primary" aria-hidden="true" />
-            <span>{lang === 'en' ? 'EN | हिं' : 'हिं | EN'}</span>
-          </button>
-
-          <button
-            type="button"
             onClick={onToggleLargeText}
             aria-pressed={isLargeText}
             aria-label={t.largeTextToggle}
             title={t.largeTextToggle}
-            className={`hidden sm:inline-flex items-center justify-center px-2.5 py-1.5 min-h-[34px] rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+            className={`inline-flex items-center justify-center min-w-[34px] h-[34px] px-2 sm:px-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
               isLargeText
                 ? 'bg-light-primary text-white dark:bg-dark-primary dark:text-dark-on-primary shadow-sm'
                 : 'glass-input text-light-on-surface dark:text-dark-on-surface hover:opacity-85'
@@ -183,9 +173,19 @@ export function HeaderNav({
 
           <button
             type="button"
+            onClick={onToggleLang}
+            aria-label="Switch language between English and Hindi"
+            className="glass-input inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 min-h-[34px] rounded-full text-light-on-surface dark:text-dark-on-surface text-[11px] sm:text-xs font-semibold whitespace-nowrap hover:opacity-85 transition-opacity shrink-0"
+          >
+            <Languages className="hidden sm:block w-3.5 h-3.5 text-light-primary dark:text-dark-primary" aria-hidden="true" />
+            <span>{lang === 'en' ? 'EN | हिं' : 'हिं | EN'}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleTheme}
             aria-label="Toggle dark or light mode"
-            className="glass-input inline-flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 min-h-[34px] rounded-full text-light-on-surface dark:text-dark-on-surface text-xs font-semibold hover:opacity-85 transition-opacity"
+            className="glass-input inline-flex items-center justify-center w-[34px] h-[34px] sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 min-h-[34px] rounded-full text-light-on-surface dark:text-dark-on-surface text-xs font-semibold hover:opacity-85 transition-opacity shrink-0"
           >
             {isDark ? (
               <Sun className="w-4 h-4 text-dark-tertiary" aria-hidden="true" />
@@ -201,7 +201,7 @@ export function HeaderNav({
             type="button"
             onClick={onOpenHelp}
             aria-label={t.helpAndFares}
-            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 min-h-[34px] rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary/20 dark:border-dark-primary/30 text-xs font-semibold whitespace-nowrap hover:opacity-90 transition-opacity"
+            className="inline-flex items-center justify-center gap-1 w-[34px] h-[34px] md:w-auto md:h-auto md:px-3 md:py-1.5 min-h-[34px] rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary/20 dark:border-dark-primary/30 text-xs font-semibold whitespace-nowrap hover:opacity-90 transition-opacity shrink-0"
           >
             <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden md:inline">{t.helpAndFares}</span>

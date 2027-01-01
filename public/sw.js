@@ -1,5 +1,5 @@
-const CACHE_NAME = 'gurugaman-pwa-v4';
-const DATA_CACHE = 'gurugaman-data-v4';
+const CACHE_NAME = 'gurugaman-pwa-v5';
+const DATA_CACHE = 'gurugaman-data-v5';
 
 function scopedPath(rel) {
   return new URL(rel, self.registration.scope).pathname;
