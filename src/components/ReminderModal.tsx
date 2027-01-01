@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { BellRing, X, AlarmClock } from 'lucide-react';
 import { formatTime12h } from '../../lib/routingEngine';
+import { useBackClose } from '../../lib/useBackClose';
 import {
   istMinutesToEpochMs,
   requestNotificationPermission,
@@ -37,6 +38,8 @@ export function ReminderModal({
   const [walkMin, setWalkMin] = useState<number>(defaultWalkBufferMin);
   const [permStatus, setPermStatus] = useState<string>('');
 
+  useBackClose(true, onClose, 'reminder');
+
   const alertTimeMin = busDepartMin - leadMin - walkMin;
 
   const handleConfirm = async () => {
@@ -67,7 +70,7 @@ export function ReminderModal({
       onClick={onClose}
     >
       <div
-        className="glass-modal w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 flex flex-col gap-4"
+        className="glass-modal safe-bottom-overlay w-full max-h-[85dvh] overflow-y-auto sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 flex flex-col gap-4"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
@@ -85,10 +88,11 @@ export function ReminderModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close reminder modal"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
+            aria-label={t.closeBtn}
+            title={t.closeBtn}
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:opacity-85 shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 

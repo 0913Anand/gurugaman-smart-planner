@@ -2,6 +2,7 @@
 
 import {
   X,
+  ArrowLeft,
   Shield,
   Phone,
   CheckCircle2,
@@ -12,6 +13,7 @@ import {
   Download,
   Smartphone,
 } from 'lucide-react';
+import { useBackClose } from '../../lib/useBackClose';
 import type { FaresData } from '../../lib/types';
 import type { Language, Translations } from '../../lib/i18n';
 import { triggerTimetableRefresh } from './ServiceWorkerRegistrar';
@@ -52,6 +54,8 @@ export function HelpFaresDrawer({
 }: HelpFaresDrawerProps) {
   const [refreshMsg, setRefreshMsg] = useState<string | null>(null);
 
+  useBackClose(open, onClose, 'help');
+
   if (!open) return null;
 
   const handleRefresh = () => {
@@ -69,27 +73,39 @@ export function HelpFaresDrawer({
       onClick={onClose}
     >
       <aside
-        className="glass-modal w-full max-w-md h-full overflow-y-auto border-y-0 border-r-0 p-5 sm:p-6 flex flex-col gap-6"
+        className="glass-modal safe-bottom-overlay w-full max-w-md h-full overflow-y-auto border-y-0 border-r-0 flex flex-col gap-5"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
-              <Shield className="w-5 h-5" />
+        <div className="safe-top-overlay sticky top-0 z-20 px-5 pb-3.5 border-b border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 backdrop-blur-xl flex items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t.backBtn}
+              className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[40px] rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary/20 dark:border-dark-primary/30 text-xs font-semibold hover:opacity-90 shrink-0"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span className="hidden xs:inline">{t.backBtn}</span>
+            </button>
+            <div className="w-8 h-8 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+              <Shield className="w-4 h-4" />
             </div>
-            <h2 className="font-title text-lg font-bold text-light-on-surface dark:text-dark-on-surface">
+            <h2 className="font-title text-sm sm:text-base font-bold text-light-on-surface dark:text-dark-on-surface leading-tight truncate">
               {t.faresAndSafetyTitle}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close help drawer"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
+            aria-label={t.closeBtn}
+            title={t.closeBtn}
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:opacity-85 shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
+
+        <div className="px-5 sm:px-6 flex flex-col gap-6">
 
         {/* Emergency & Helplines */}
         <section className="flex flex-col gap-2.5">
@@ -283,6 +299,7 @@ export function HelpFaresDrawer({
           </div>
           {refreshMsg && <p className="text-[11px] text-light-live dark:text-dark-live">{refreshMsg}</p>}
         </section>
+        </div>
       </aside>
     </div>
   );

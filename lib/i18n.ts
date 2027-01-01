@@ -167,12 +167,15 @@ export interface Translations {
   installSectionDesc: string;
   installedStandaloneLabel: string;
   iosBannerHint: string;
+  backBtn: string;
+  backToHome: string;
+  closeBtn: string;
 }
 
 export const DICT: Record<Language, Translations> = {
   en: {
-    brandTitle: 'Gurugaman Smart Planner',
-    brandSubtitle: 'Gurugram GMCBL • Official Timetables',
+    brandTitle: 'GuruGo',
+    brandSubtitle: 'Gurugram Bus & Metro • Official GMCBL',
     tabPlanner: 'Planner',
     tabRoutes: 'Routes',
     tabMap: 'Transit Map',
@@ -289,7 +292,7 @@ export const DICT: Record<Language, Translations> = {
     planReturn: 'Plan Return',
     copyTripLink: 'Copy Link',
     linkCopied: 'Trip link copied!',
-    installAppTitle: 'Install Gurugaman App',
+    installAppTitle: 'Install GuruGo App',
     installAppDesc: 'Save on home screen for instant offline access inside Metro & underpasses.',
     installNow: 'Install',
     dismiss: 'Dismiss',
@@ -331,16 +334,19 @@ export const DICT: Record<Language, Translations> = {
     iosStep2Title: 'Tap "Add to Home Screen"',
     iosStep2Desc: 'Scroll down the menu and tap Add to Home Screen (+).',
     iosStep3Title: 'Tap "Add" at top right',
-    iosStep3Desc: 'Gurugaman will appear on your Home Screen and work full-screen & offline.',
+    iosStep3Desc: 'GuruGo will appear on your Home Screen and work full-screen & offline.',
     iosGotIt: 'Got it',
     installSectionTitle: 'Install App (Android & iPhone)',
-    installSectionDesc: 'Add Gurugaman to your home screen for full-screen & offline access inside Metro stations.',
+    installSectionDesc: 'Add GuruGo to your home screen for full-screen & offline access inside Metro stations.',
     installedStandaloneLabel: 'Installed — running in full-screen app mode ✓',
     iosBannerHint: 'Tap to see 3 easy Safari steps',
+    backBtn: 'Back',
+    backToHome: 'Home',
+    closeBtn: 'Close',
   },
   hi: {
-    brandTitle: 'गुरुगमन स्मार्ट प्लानर',
-    brandSubtitle: 'गुरुग्राम GMCBL • आधिकारिक समय-सारिणी',
+    brandTitle: 'गुरुगो',
+    brandSubtitle: 'गुरुग्राम बस व मेट्रो • आधिकारिक GMCBL',
     tabPlanner: 'प्लानर',
     tabRoutes: 'रूट',
     tabMap: 'ट्रांज़िट मैप',
@@ -457,7 +463,7 @@ export const DICT: Record<Language, Translations> = {
     planReturn: 'वापसी प्लान करें',
     copyTripLink: 'लिंक कॉपी करें',
     linkCopied: 'यात्रा लिंक कॉपी हो गया!',
-    installAppTitle: 'गुरुगमन ऐप इंस्टॉल करें',
+    installAppTitle: 'गुरुगो ऐप इंस्टॉल करें',
     installAppDesc: 'मेट्रो व अंडरपास में बिना इंटरनेट चलाने के लिए होम स्क्रीन पर जोड़ें।',
     installNow: 'इंस्टॉल करें',
     dismiss: 'बंद करें',
@@ -499,11 +505,14 @@ export const DICT: Record<Language, Translations> = {
     iosStep2Title: '"Add to Home Screen" चुनें',
     iosStep2Desc: 'मेनू में थोड़ा नीचे स्क्रॉल करें और Add to Home Screen (+) पर टैप करें।',
     iosStep3Title: 'ऊपर दाएँ "Add" पर टैप करें',
-    iosStep3Desc: 'गुरुगमन आपकी होम स्क्रीन पर ऐप की तरह जुड़ जाएगा और बिना इंटरनेट भी चलेगा।',
+    iosStep3Desc: 'गुरुगो आपकी होम स्क्रीन पर ऐप की तरह जुड़ जाएगा और बिना इंटरनेट भी चलेगा।',
     iosGotIt: 'समझ गया',
     installSectionTitle: 'ऐप इंस्टॉल करें (Android व iPhone)',
-    installSectionDesc: 'मेट्रो और अंडरपास में बिना इंटरनेट व फुल-स्क्रीन उपयोग के लिए होम स्क्रीन पर जोड़ें।',
+    installSectionDesc: 'मेट्रो और अंडरपास में बिना इंटरनेट व फुल-स्क्रीन उपयोग के लिए गुरुगो को होम स्क्रीन पर जोड़ें।',
     installedStandaloneLabel: 'ऐप इंस्टॉल है और फुल-स्क्रीन मोड में चल रहा है ✓',
     iosBannerHint: 'Safari में 3 आसान स्टेप्स देखें',
+    backBtn: 'वापस',
+    backToHome: 'होम',
+    closeBtn: 'बंद करें',
   },
 };

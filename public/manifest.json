@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "Gurugaman Smart Planner",
-  "short_name": "Gurugaman",
-  "description": "Real GMCBL bus & Gurugram Metro trip planner with offline official timetables.",
+  "name": "GuruGo — Gurugram Bus & Metro",
+  "short_name": "GuruGo",
+  "description": "Official GMCBL bus & Gurugram Metro trip planner with live commuter pulse and offline timetables.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FAF9F6",
+  "background_color": "#0B2545",
   "theme_color": "#0B2545",
   "icons": [
     {

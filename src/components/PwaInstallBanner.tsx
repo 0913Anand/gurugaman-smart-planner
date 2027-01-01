@@ -10,6 +10,9 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import type { Translations } from '../../lib/i18n';
+import { useBackClose } from '../../lib/useBackClose';
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -136,6 +139,8 @@ export function IosInstallModal({
 }: IosInstallModalProps) {
   const [copied, setCopied] = useState(false);
 
+  useBackClose(open, onClose, 'ios-install');
+
   if (!open) return null;
 
   const handleCopyLink = async () => {
@@ -168,22 +173,18 @@ export function IosInstallModal({
       onClick={onClose}
     >
       <div
-        className="glass-modal w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
-        style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
+        className="glass-modal safe-bottom-overlay w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 flex flex-col gap-4 max-h-[85dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            {/* Mini Gurugaman App Icon Badge */}
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0B2545] to-[#163B6B] flex items-center justify-center text-white shadow-md ring-1 ring-champagne-gold/40 shrink-0">
-              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="4" y="4" width="16" height="13" rx="3" stroke="currentColor" strokeWidth="1.8" />
-                <path d="M4 11H20" stroke="currentColor" strokeWidth="1.6" />
-                <circle cx="8" cy="14" r="1.1" fill="currentColor" />
-                <circle cx="16" cy="14" r="1.1" fill="currentColor" />
-                <path d="M7 17V19.5M17 17V19.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M8.5 7.5H15.5" stroke="#E5C158" strokeWidth="1.9" strokeLinecap="round" />
-              </svg>
+            {/* GuruGo App Icon Badge */}
+            <div className="w-11 h-11 rounded-2xl overflow-hidden shadow-md ring-1 ring-champagne-gold/45 shrink-0 bg-[#0B2545]">
+              <img
+                src={`${basePath}/icons/icon-192.png`}
+                alt={t.brandTitle}
+                className="w-full h-full object-cover"
+              />
             </div>
             <div>
               <h2 className="font-title text-base sm:text-lg font-bold text-light-on-surface dark:text-dark-on-surface leading-tight">
@@ -197,10 +198,11 @@ export function IosInstallModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label={t.dismiss}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container shrink-0"
+            aria-label={t.closeBtn}
+            title={t.closeBtn}
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:opacity-85 shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
@@ -282,14 +284,12 @@ export function IosInstallModal({
 
           {/* Step 3: Tap Add */}
           <li className="glass-input rounded-2xl p-3.5 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0B2545] to-[#163B6B] flex items-center justify-center shrink-0 ring-1 ring-champagne-gold/40">
-              <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="4" y="4" width="16" height="13" rx="3" stroke="currentColor" strokeWidth="1.9" />
-                <path d="M8.5 7.5H15.5" stroke="#E5C158" strokeWidth="2" strokeLinecap="round" />
-                <circle cx="8" cy="14" r="1" fill="currentColor" />
-                <circle cx="16" cy="14" r="1" fill="currentColor" />
-                <path d="M7 17V19.5M17 17V19.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
+            <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 ring-1 ring-champagne-gold/45 bg-[#0B2545]">
+              <img
+                src={`${basePath}/icons/icon-192.png`}
+                alt={t.brandTitle}
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="min-w-0">
               <div className="text-xs font-bold text-light-on-surface dark:text-dark-on-surface">

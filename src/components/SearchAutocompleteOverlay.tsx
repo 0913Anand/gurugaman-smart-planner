@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Search,
   X,
+  ArrowLeft,
   LocateFixed,
   TrainFront,
   Building2,
@@ -14,6 +15,7 @@ import {
   MicOff,
 } from 'lucide-react';
 import { searchStops } from '../../lib/routingEngine';
+import { useBackClose } from '../../lib/useBackClose';
 import type { StopRecord } from '../../lib/types';
 import type { Language, Translations } from '../../lib/i18n';
 
@@ -48,6 +50,8 @@ export function SearchAutocompleteOverlay({
   const [listening, setListening] = useState(false);
   const [voiceMsg, setVoiceMsg] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useBackClose(open, onClose, 'search');
 
   useEffect(() => {
     if (open) {
@@ -160,17 +164,26 @@ export function SearchAutocompleteOverlay({
         className="glass-modal w-full h-full sm:h-auto sm:max-h-[82vh] sm:max-w-xl sm:rounded-2xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Search Bar */}
-        <div className="p-3 sm:p-4 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-2.5 shrink-0">
+        {/* Top Search Bar with iPhone Safe-Area Padding */}
+        <div className="safe-top-overlay px-3 pb-3 sm:px-4 sm:py-4 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-2 shrink-0 bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t.backBtn}
+            title={t.backBtn}
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary/20 dark:border-dark-primary/30 hover:opacity-90 shrink-0"
+          >
+            <ArrowLeft className="w-5 h-5" aria-hidden="true" />
+          </button>
           <div
-            className={`w-3 h-3 rounded-full shrink-0 ${
+            className={`hidden sm:block w-3 h-3 rounded-full shrink-0 ${
               mode === 'from'
                 ? 'bg-transit-navy dark:bg-dark-primary ring-4 ring-light-primary-container dark:ring-dark-primary/25'
                 : 'bg-metro-teal dark:bg-dark-secondary ring-4 ring-light-secondary-container dark:ring-dark-secondary/25'
             }`}
             aria-hidden="true"
           />
-          <div className="flex-1 flex items-center gap-2 rounded-lg bg-light-surface dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 focus-within:border-light-primary dark:focus-within:border-dark-primary">
+          <div className="flex-1 min-w-0 flex items-center gap-2 rounded-xl bg-light-surface dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 focus-within:border-light-primary dark:focus-within:border-dark-primary">
             <Search className="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" />
             <input
               ref={inputRef}
@@ -178,14 +191,14 @@ export function SearchAutocompleteOverlay({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.searchAllPlaceholder}
-              className="w-full bg-transparent border-0 p-0 text-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-none focus:ring-0"
+              className="w-full min-w-0 bg-transparent border-0 p-0 text-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-none focus:ring-0"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="text-light-on-surface-variant hover:text-light-on-surface"
+                className="text-light-on-surface-variant hover:text-light-on-surface shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -195,7 +208,7 @@ export function SearchAutocompleteOverlay({
               onClick={handleVoiceSearch}
               aria-label={t.voiceSearch}
               title={listening ? t.listening : t.voiceSearch}
-              className={`p-1 rounded-full transition-colors ${
+              className={`p-1 rounded-full transition-colors shrink-0 ${
                 listening
                   ? 'bg-light-error-container text-light-error animate-pulse'
                   : 'text-light-primary dark:text-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-surface-container'
@@ -207,9 +220,11 @@ export function SearchAutocompleteOverlay({
           <button
             type="button"
             onClick={onClose}
-            className="px-2.5 py-1.5 rounded-full text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
+            aria-label={t.closeBtn}
+            title={t.closeBtn}
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:opacity-85 shrink-0"
           >
-            {t.cancel}
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
         {(listening || voiceMsg) && (
@@ -242,7 +257,7 @@ export function SearchAutocompleteOverlay({
         </div>
 
         {/* Scrollable Results */}
-        <div className="flex-1 overflow-y-auto divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+        <div className="safe-bottom-overlay flex-1 overflow-y-auto divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
           {grouped.map((section) => {
             const SectionIcon = section.Icon;
             if (!section.items.length) return null;

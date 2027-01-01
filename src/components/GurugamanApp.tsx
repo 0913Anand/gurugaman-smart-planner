@@ -149,8 +149,26 @@ export function GurugamanApp({ initialRoutes, initialStops, initialFares }: Guru
     else params.delete('t');
     const qs = params.toString();
     const newUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-    window.history.replaceState(null, '', newUrl);
+    window.history.replaceState(window.history.state, '', newUrl);
   }, [fromStopId, toStopId, selectedTimeMin]);
+
+  // Listen to browser / iPhone swipe-back popstate so returning goes cleanly to Planner Home
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handlePopState = (event: PopStateEvent) => {
+      const state = (event.state && typeof event.state === 'object') ? event.state : {};
+      // If an overlay is currently open, useBackClose handles closing it first
+      if (state.__ggOverlay) return;
+      const tab = state.__ggTab;
+      if (tab === 'routes' || tab === 'map' || tab === 'planner') {
+        setActiveTab(tab);
+      } else {
+        setActiveTab('planner');
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Tick live IST clock & check due reminders every 15s
   useEffect(() => {
@@ -360,7 +378,18 @@ export function GurugamanApp({ initialRoutes, initialStops, initialFares }: Guru
   }, []);
 
   const handleSelectTab = (tab: ActiveTab) => {
+    if (typeof window !== 'undefined' && tab !== activeTab) {
+      const prevState = (window.history.state && typeof window.history.state === 'object')
+        ? window.history.state
+        : {};
+      if (prevState.__ggTab !== tab) {
+        window.history.pushState({ ...prevState, __ggTab: tab }, '', window.location.href);
+      }
+    }
     setActiveTab(tab);
+    if (tab === 'planner') {
+      setSelectedMapRoute(null);
+    }
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

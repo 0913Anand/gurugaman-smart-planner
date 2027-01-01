@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   X,
+  ArrowLeft,
   Compass,
   ExternalLink,
   ArrowLeftRight,
@@ -13,6 +14,7 @@ import {
   Footprints,
   MessageSquare,
 } from 'lucide-react';
+import { useBackClose } from '../../lib/useBackClose';
 import {
   formatTime12h,
   getUpcomingBusesForStop,
@@ -50,6 +52,8 @@ export function BusStopGuideSheet({
   const [reportStatus, setReportStatus] = useState<{ ok: boolean; msg: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [communityNotes, setCommunityNotes] = useState<StopFeedbackEntry[]>([]);
+
+  useBackClose(Boolean(stop), onClose, 'stop-guide');
 
   useEffect(() => {
     if (!stop) {
@@ -151,17 +155,27 @@ export function BusStopGuideSheet({
       onClick={onClose}
     >
       <aside
-        className="glass-modal w-full max-h-[88vh] overflow-y-auto sm:max-w-lg rounded-t-3xl sm:rounded-2xl flex flex-col"
+        className="glass-modal safe-bottom-overlay w-full max-h-[85dvh] mt-[env(safe-area-inset-top,0px)] overflow-y-auto sm:max-w-lg rounded-t-3xl sm:rounded-2xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-full flex justify-center pt-2.5 pb-1 sm:hidden" aria-hidden="true">
           <span className="w-10 h-1 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" />
         </div>
 
-        <div className="p-5 flex flex-col gap-4">
+        <div className="px-5 pt-2 pb-5 flex flex-col gap-4">
           {/* Header */}
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
+          <div className="flex items-start justify-between gap-2.5">
+            <div className="flex items-start gap-2.5 min-w-0">
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t.backBtn}
+                title={t.backBtn}
+                className="w-9 h-9 mt-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary/20 dark:border-dark-primary/30 flex items-center justify-center shrink-0"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5 mb-1">
                 <span
                   className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
@@ -189,14 +203,16 @@ export function BusStopGuideSheet({
                   {lang === 'hi' ? stop.name : stop.nameHi}
                 </p>
               )}
+              </div>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close bus stop guide"
-              className="w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface shrink-0"
+              aria-label={t.closeBtn}
+              title={t.closeBtn}
+              className="w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:opacity-85 shrink-0"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </button>
           </div>
 

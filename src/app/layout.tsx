@@ -19,14 +19,14 @@ const inter = Inter({
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export const metadata: Metadata = {
-  title: 'Gurugaman Smart Planner — Gurugram GMCBL & Metro',
+  title: 'GuruGo — Gurugram Bus & Metro (GMCBL)',
   description:
     'Real official GMCBL bus timetables, sequential transfer routing, Rapid Metro & Yellow Line fallback, live commuter pulse, and offline-ready Gurugram transit planner.',
   manifest: `${basePath}/manifest.json`,
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'Gurugaman',
+    statusBarStyle: 'default',
+    title: 'GuruGo',
   },
   icons: {
     icon: [

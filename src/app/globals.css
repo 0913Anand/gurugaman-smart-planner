@@ -6,9 +6,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overscroll-behavior-y: none;
   }
 
   body {
+    overscroll-behavior-y: none;
     color: #0b1320;
     background-color: #f4f3ee;
     background-image:
@@ -211,10 +213,16 @@
   }
 }
 
-@media (display-mode: standalone) {
-  header.glass-bar {
-    padding-top: env(safe-area-inset-top);
-  }
+header.glass-bar {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-top-overlay {
+  padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.75rem));
+}
+
+.safe-bottom-overlay {
+  padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem));
 }
 
 /* #4 Large Text / High-Contrast Sunlight Mode (A+) */
